@@ -1,46 +1,64 @@
+
 import json
 import httpx
 import certifi
 
-url = "https://api.github.com/search/issues"
 
-params = {
-    
-"q": 'is:issue is:open no:assignee label:"good first issue",beginner,easy',
-    "per_page": 5
-}
+def fetch_issues():
+    url = "https://api.github.com/search/issues"
 
-response = httpx.get(
-    url,
-    params=params,
-    timeout=20,
-    verify=certifi.where(),
-    trust_env=False
-)
+    params = {
+        "q": 'is:issue is:open no:assignee label:"good first issue",beginner,easy',
+        "per_page": 5
+    }
 
-print("Status Code:", response.status_code)
-print("Response URL:", response.url)
+    try:
+        response = httpx.get(
+            url,
+            params=params,
+            timeout=20,
+            verify=certifi.where(),
+            trust_env=False
+        )
 
-data = response.json()
-with open("sample_issues.json", "w", encoding="utf-8") as f:
-    json.dump(data, f, indent=4)
+        response.raise_for_status()
 
-issues = data.get("items", [])
+    except httpx.ConnectError:
+        print("Error: Unable to connect to GitHub.")
+        return []
 
-for index, issue in enumerate(issues, start=1):
-    print("\nIssue:", index)
-    print("Title:", issue["title"])
-    print("Repository:", issue["repository_url"].replace(
-        "https://api.github.com/repos/", ""
-    ))
-    print("Comments:", issue["comments"])
-    print("URL:", issue["html_url"])
+    except httpx.TimeoutException:
+        print("Error: Request timed out. Try again.")
+        return []
 
-print("\nRemaining API requests:",
-      response.headers.get("X-RateLimit-Remaining"))
-for index, issue in enumerate(issues, start=1):
-    print("\nIssue:", index)
-    print("Title:", issue["title"])
-    print("Comments:", issue["comments"])
+    except httpx.HTTPStatusError as e:
+        print("HTTP Error:", e.response.status_code)
+        return []
 
+    except httpx.RequestError as e:
+        print("Request Error:", e)
+        return []
 
+    print("Status Code:", response.status_code)
+    print("Response URL:", response.url)
+
+    data = response.json()
+
+    with open("sample_issues.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)
+
+    issues = data.get("items", [])
+
+    for index, issue in enumerate(issues, start=1):
+        print("\nIssue:", index)
+        print("Title:", issue["title"])
+        print("Repository:", issue["repository_url"].replace(
+            "https://api.github.com/repos/", ""
+        ))
+        print("Comments:", issue["comments"])
+        print("URL:", issue["html_url"])
+
+    print("\nRemaining API requests:",
+          response.headers.get("X-RateLimit-Remaining"))
+
+    return issues
