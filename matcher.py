@@ -28,9 +28,9 @@ def filter_issues(issues):
 
     for issue in issues:
         if is_good_first_issue(issue):
-            issue_url = issue["html_url"]
+            issue_url = issue.get("html_url")
 
-            if issue_url not in seen_urls:
+            if issue_url and issue_url not in seen_urls:
                 good_issues.append(issue)
                 seen_urls.add(issue_url)
 
