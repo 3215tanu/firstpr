@@ -42,12 +42,12 @@ def fetch_issues():
     print("Status Code:", response.status_code)
     print("Response URL:", response.url)
 
-    data = response.json()
-try:
-    data = response.json()
-except ValueError:
-    print("Error: Invalid JSON response from GitHub.")
-    return []
+   
+    try:
+        data = response.json()
+    except ValueError:
+        print("Error: Invalid JSON response from GitHub.")
+        return []
 
     with open("sample_issues.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
