@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FirstPR - Find Your First Contribution</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>FirstPR</h1>
+        <p>Find your first open-source contribution</p>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Start Your Open Source Journey</h2>
+            <p>Discover beginner-friendly GitHub issues.</p>
+            <div class="search-box">
+    <input
+        type="text"
+        id="search-input"
+        placeholder="Search issues or repositories..."
+    >
+</div>
+
+<div class="filter-box">
+    <label for="language-filter">Filter by Language:</label>
+
+    <select id="language-filter">
+        <option value="all">All Languages</option>
+        <option value="Python">Python</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="Java">Java</option>
+        <option value="TypeScript">TypeScript</option>
+        <option value="Unknown">Unknown</option>
+    </select>
+</div>
+
+<div class="filter-box">
+    <label for="skill-filter">Skill Level:</label>
+
+    <select id="skill-filter">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+    </select>
+</div>
+
+<div class="filter-box">
+    <label for="sort-filter">Sort By:</label>
+
+    <select id="sort-filter">
+        <option value="best">Best Match</option>
+        <option value="newest">Newest</option>
+        <option value="fewest_comments">Fewest Comments</option>
+    </select>
+</div>
+
+
+        </section>
+
+
+        <section class="issues-section">
+            <h2>Beginner Friendly Issues</h2>
+
+            <div id="issues-container">
+                <p>Loading issues...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
