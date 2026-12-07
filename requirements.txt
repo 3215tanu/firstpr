@@ -1,10 +1,6 @@
 
-fastapi
-uvicorn
+Flask
 jinja2
 httpx
-cachetools
-python-dotenv
-slowapi
-pytest
 certifi
+pytest
