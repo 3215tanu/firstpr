@@ -135,4 +135,5 @@ GitHub: [3215tanu](https://github.com/3215tanu)
 
 ## 📸 Project Preview
 
-![FirstPR Homepage](./screenshot/homepage.png)
+
+![FirstPR Homepage](https://raw.githubusercontent.com/3215tanu/firstpr/main/Screenshot/homepage.png)
