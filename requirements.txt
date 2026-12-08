@@ -1,6 +1,6 @@
-
 Flask
 jinja2
 httpx
 certifi
 pytest
+pytest-cov
